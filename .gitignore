@@ -1,5 +1,7 @@
 .idea
 node_modules/
+/WEBEXT-LINTER-CACHE/
+/builds/xpi-review-*/
 .schema-cache/
 .lib-mozilla-hash-db-cache/
 .lib-cdn-lookup-cache/

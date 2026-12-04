@@ -8,7 +8,7 @@ artifact_path="$project_dir/builds/quickarchiver-$version.xpi"
 linter_path="$project_dir/node_modules/.bin/webext-linter"
 
 if [[ ! -x "$linter_path" ]]; then
-    printf 'Thunderbird webext-linter is not installed. Run npm install first.\n' >&2
+    printf 'Thunderbird webext-linter is not installed. Run npm ci first.\n' >&2
     exit 2
 fi
 

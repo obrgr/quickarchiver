@@ -333,7 +333,7 @@ Thunderbird 128, and `resource://gre/modules/Services.sys.mjs` is not importable
 
 Requirements:
 
-- Node.js and npm
+- Node.js 24.15.0 or later and npm
 - Bash and `jq`
 - `zip`
 - [ShellCheck](https://www.shellcheck.net/)
@@ -342,11 +342,11 @@ On macOS, install the system tools and then the pinned npm dependencies:
 
 ```bash
 brew install jq shellcheck
-npm install
+npm ci
 ```
 
-The Thunderbird webext-linter is pinned to a reviewed upstream commit in `package.json`. Its schemas and review data
-are downloaded and cached on the first review run.
+QuickArchiver pins the official `@thunderbirdops/webext-linter` npm package as a development dependency. The
+linter downloads Thunderbird's schemas and review data as needed and caches them in `WEBEXT-LINTER-CACHE/`.
 
 ### Checks and tests
 
@@ -396,16 +396,17 @@ Build the XPI and run Thunderbird's deterministic review, including its ESLint c
 npm run review
 ```
 
-The review enables `--allow-experiments` because QuickArchiver includes the `customColumns` experiment. Before a
-submission, the optional LLM-assisted review can be started with:
+The review enables `--allow-experiments` because QuickArchiver includes the `customColumns` experiment.
+The linter extracts the reviewed XPI into a timestamped `builds/xpi-review-*/` directory and prints the report
+in the terminal.
+
+To start the optional review loop in an agent session, run:
 
 ```bash
-export LLM_API_TYPE=chatgpt
-export LLM_API_KEY=your-api-key
 npm run review:llm
 ```
 
-Never commit the API key. The deterministic review does not require an LLM key.
+The linter prints the prompt and handback instructions for the agent.
 
 The tests cover rule matching, additive tagging, account and folder boundaries, persistence and backups, dialog/list
 behavior, and tag lookup reuse. Message moves, runtime messaging, menus, and the custom column
